@@ -3,4 +3,4 @@ Welcome to the machine-learning wiki!
 
 ## Table of contents
 - [Tips&Tricks](#)
-- [GitHub skills](#)
+- [GitHub skills](https://github.com/SalAlba/machine-learning/wiki/GitHub-skills)
