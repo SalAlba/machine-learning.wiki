@@ -10,6 +10,8 @@ This page will help you to manage your project using git commands, pleas in case
 + [Create repo](#create-repo)
 + [Clone repo](#clone-repo)
 + [Commit](#commit)
++ [Manage branches](#manage-branches)
++ [Pull Request PR](#pull-request-pr)
 + [Remove changes](#remove-changes)
 + [Resources](#resources)
 
@@ -118,7 +120,7 @@ $ git status
 $ git add .
 
 # if you want to specific file
-$ git add <file_name>
+$ git add <FILE_NAME>
 
 # ex.
 $ git add a.txt
@@ -128,6 +130,142 @@ $ git add a.txt
 $ git status
 ```
 
+5. time now to commit the changes, this step is very important because you will describe your changes, there are tow ways to do that
+
+* first way
+``` bash
+$ git commit -m 'your massage'
+```
+
+* second way, this will open an editor where asking for title of the commit and extra description if you want to add.
+``` bash
+$ git commit
+```
+> Please try both
+
+6. push the changes into github, there are tow ways
+
+* first
+``` bash
+$ git push -u origin <BRANCH_NAME>
+
+# ex.
+$ git push -u origin master
+```
+
+* second
+``` bash
+$ git push
+```
+
+7. see the logs and history `[this step is optional]`
+
+``` bash
+$ git status
+
+$ git log
+$ git log --oneline
+$ git log --decorate --oneline --graph --all 
+```
+
+example above is the best senior, because sometimes when it come to push your changes could be happen by others developers to this situation follow the the steps below.
+
+### Some make changes
+
+1. when you make you changes and you want to push 
+
+``` bash
+$ git add .
+$ git commit -m 'my new commit message'
+$ git push -u origin master
+```
+you may see this message
+
+```
+To https://github.com/SalAlba/machine-learning.git
+ ! [rejected]        master -> master (fetch first)
+error: failed to push some refs to 'https://github.com/SalAlba/machine-learning.git'
+hint: Updates were rejected because the remote contains work that you do
+hint: not have locally. This is usually caused by another repository pushing
+hint: to the same ref. You may want to first integrate the remote changes
+hint: (e.g., 'git pull ...') before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+
+this your local version of repo is old (because some make new changes on repo), to fix that you should pull the changes (get the new changes)
+
+2. get the new changes
+
+``` bash
+$ git pull
+```
+here will be two scenarios, one without any conflicts or one with conflicts, and conflicts appear when you and another developer make changes on the same file so we should fix that,
+
+example of conflict
+``` bash
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 3 (delta 1), reused 0 (delta 0), pack-reused 0
+Unpacking objects: 100% (3/3), 674 bytes | 674.00 KiB/s, done.
+From https://github.com/SalAlba/machine-learning
+   70f0055..243c32e  master     -> origin/master
+Auto-merging a.txt
+CONFLICT (content): Merge conflict in a.txt
+Automatic merge failed; fix conflicts and then commit the result.
+salem@SalAlba:~/WorkSpaces/tmp/machine-learning$ 
+```
+
+> :warning: fix the files which make conflicts
+3. add fixed files to stage
+``` bash
+$ git add .
+```
+4. make commit
+``` bash
+$ git commit
+```
+5. now time for push
+``` bash
+$ git push
+```
+
+6. see the logs and history `[this step is optional]`
+
+``` bash
+$ git status
+
+$ git log
+$ git log --oneline
+$ git log --decorate --oneline --graph --all 
+```
+
+## Manage branches
+
+to see all branches
+``` bash
+$ git branch --list
+```
+
+to see current branch
+```
+$ git branch
+
+# or
+
+$ git status
+```
+
+to create new branch
+``` bash
+$ git checkout -b <BRANCH_NAME>
+
+# ex.
+$ git checkout -b dev
+```
+
+## Pull Request PR
+...
 
 
 ## Remove changes
@@ -135,6 +273,19 @@ There are many ways to remove changes depending on situations and what actually 
 
 ### remove before commit
 ...
+
+### remove after commit
+...
+
+### remove after add
+...
+
+### remove after add
+...
+
+### jump in history
+...
+
 
 
 
