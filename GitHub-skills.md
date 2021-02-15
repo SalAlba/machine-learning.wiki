@@ -1,4 +1,4 @@
-This page will help you to manage your project using git commands, pleas in case need more information and you did't find here use the [resources](#resources) section to help you.
+This page will help you to manage your project using git commands, pleas in case need more information and you didn't find here use the [resources](#resources) section to help you.
 
 > :warning: information/data in `<` `>` should be changed :warning:
 
@@ -10,6 +10,10 @@ This page will help you to manage your project using git commands, pleas in case
 + [Create repo](#create-repo)
 + [Clone repo](#clone-repo)
 + [Commit](#commit)
++ [Branches](#branches)
+  - [Create branch](#create-branch)
+  - [Delete branch locally](#delete-branch-locally)
+  - [Delete branch remotely](#delete-branch-remotely)
 + [Manage branches](#manage-branches)
 + [Pull Request PR](#pull-request-pr)
 + [Remove changes](#remove-changes)
@@ -170,7 +174,7 @@ $ git log --decorate --oneline --graph --all
 
 example above is the best senior, because sometimes when it come to push your changes could be happen by others developers to this situation follow the the steps below.
 
-### Some make changes
+### Someone make changes
 
 1. when you make you changes and you want to push 
 
@@ -238,6 +242,31 @@ $ git status
 $ git log
 $ git log --oneline
 $ git log --decorate --oneline --graph --all 
+```
+
+## Branches
+### create-branch
+``` shell
+$ git checkout -b <BRANCH_NAME>
+
+# ex,
+$ git checkout -b issue-000
+```
+### delete-branch-locally
+``` shell
+$ git checkout -D <BRANCH_NAME>
+
+# ex.
+$ git checkout -D issue-000
+```
+### delete-branch-remotely
+``` shell
+$ git push -d <remote_name> <branch_name>
+$ git branch -d <branch_name>
+
+# ex.
+$ git push -d origin issue-000
+$ git branch -d  issue-000
 ```
 
 ## Manage branches
