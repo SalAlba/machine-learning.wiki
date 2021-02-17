@@ -16,6 +16,7 @@ This page will help you to manage your project using git commands, pleas in case
   - [Delete branch remotely](#delete-branch-remotely)
 + [Pull Request PR](#pull-request-pr)
 + [Remove changes](#remove-changes)
++ [Stash](#stash)
 + [Resources](#resources)
 
 ## Prerequisites
@@ -307,7 +308,38 @@ There are many ways to remove changes depending on situations and what actually 
 ### jump in history
 ...
 
+## Stash
+Some times you start your changes on master branch (or another branch) and you don't want to make changes on current branch, so we use git stash to push this changes into stash (stack) and then checkout to desired branch, and finally pull this changes from stash (stack).
 
+``` shell
+$ git stash
+$ git checkout <DESIRED_BRANCH> # or create this branch
+$ git stash pop
+```
+
+> ⚠️ to do every thing in one command
+``` shell
+$ git stash branch <BRANCH_NAME>
+```
+
+if you want to add message to stash
+``` shell
+$ git stash push -m 'Your message'
+```
+
+if create new fill for first time use flag `-u` to add your changes
+``` shell
+$ git stash push -m 'Your message' -u
+```
+
+if you want to pull specific changes from stash
+``` shell
+$ git stash pop <STASH_ID> # use git stash list to see id
+```
+if you want to see stash list
+``` shell
+$ git stash list
+```
 
 
 ## Resources
