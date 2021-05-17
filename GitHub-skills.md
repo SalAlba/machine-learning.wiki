@@ -15,8 +15,9 @@ This page will help you to manage your project using git commands, pleas in case
   - [Delete branch locally](#delete-branch-locally)
   - [Delete branch remotely](#delete-branch-remotely)
 + [Pull Request PR](#pull-request-pr)
-+ [Remove changes](#remove-changes)
++ [Undo/Remove changes | Git reset](#undo-remove-changes)
 + [Stash](#stash)
++ [Different scenarios/cases](#different-scenarios-cases)
 + [Resources](#resources)
 
 ## Prerequisites
@@ -290,20 +291,46 @@ $ git branch -d  issue-000
 ...
 
 
-## Remove changes
+## Undo/Remove changes | Git reset
 There are many ways to remove changes depending on situations and what actually you want to do, I will list most common situations.
 
-### remove before commit
-...
+### Just made some changes
+We start our day, we edit some files or create some files etc. we want do many stuff as bellow :
 
-### remove after commit
-...
+* Undo changes done to edited files
+```
+$ git checkout -- <FILE_NAME>
+```
 
-### remove after add
-...
+* Delete files created form indexing
+```
+$ git checkout -- <FILE_NAME>
+```
 
-### remove after add
-...
+* Undo everything and delete every new created files
+```
+$ git checkout -- .
+```
+
+### Undo changes after ```git add```
+
+```
+$ git reset
+```
+
+### Undo Changes after ```git commit``` [[src1]](https://www.git-tower.com/learn/git/faq/undo-last-commit/)
+There are two cases :
+
+1. Undo changes to stage before commit, after running the command, you'll find the changes as uncommitted local modifications in your working copy.
+```
+$ git reset --soft HEAD~1
+```
+
+2. Undo changes and don't want them. Be sure to only do this when you're sure you don't need these changes anymore. [[see also]](#scenario-1)
+```
+$ git reset --hard HEAD~1
+```
+
 
 ### jump in history
 ...
@@ -341,6 +368,16 @@ if you want to see stash list
 $ git stash list
 ```
 
+## Different scenarios/cases
+
+### Scenario 1 [[src1]](https://stackoverflow.com/questions/5473/how-can-i-undo-git-reset-hard-head1)
+Say you do ```git add```,```git commit``` and then ```git reset --hard HEAD~1``` and want back to stage of ```git commit```  do this :
+
+```
+$ git reflog
+$ git reset --hard <HASH_NUMBER_OF_DESIRED_STAGE>
+
+```
 
 ## Resources
 * [[1.0.] Git Doc | also support polish language](https://git-scm.com/doc)
