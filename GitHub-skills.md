@@ -11,12 +11,14 @@ This page will help you to manage your project using git commands, pleas in case
 + [Commit](#commit)
 + [Manage branches](#manage-branches)
   - [Create branch](#create-branch)
+  - [Create branch from tag](#create-branch-from-tag)
   - [Delete branch locally](#delete-branch-locally)
   - [Delete branch remotely](#delete-branch-remotely)
 + [Pull Request PR](#pull-request-pr)
 + [Undo/Remove changes | Git reset](#undo-remove-changes)
 + [Stash](#stash)
 + [Different scenarios/cases](#different-scenarios-cases)
++ [Cherry pick](#cherry-pick)
 + [Resources](#resources)
 
 ## Prerequisites
@@ -265,8 +267,14 @@ $ git checkout -b <BRANCH_NAME>
 # ex,
 $ git checkout -b issue-000
 ```
+### Create branch from tag
+There are tow ways to do that
 
+``` shell
+$ git checkout tags/<tag> -b <branch>
 
+$ git branch <tag>
+``` 
 ### Delete branch locally
 ``` shell
 $ git checkout -D <BRANCH_NAME>
@@ -375,6 +383,12 @@ Say you do ```git add```,```git commit``` and then ```git reset --hard HEAD~1```
 $ git reflog
 $ git reset --hard <HASH_NUMBER_OF_DESIRED_STAGE>
 
+```
+
+###  Cherry pick [[src]](Git cherry pick tutorial. How to use git cherry-pick. )
+If you want to add specific commit to your branch you have to use this command below
+``` shell
+git cherry-pick <commit-hash>
 ```
 
 ## Resources
