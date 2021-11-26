@@ -385,7 +385,7 @@ $ git reset --hard <HASH_NUMBER_OF_DESIRED_STAGE>
 
 ```
 
-###  Cherry pick [[src]](Git cherry pick tutorial. How to use git cherry-pick. )
+### Cherry pick [[src]](https://www.youtube.com/watch?v=wIY824wWpu4)
 If you want to add specific commit to your branch you have to use this command below
 ``` shell
 git cherry-pick <commit-hash>
